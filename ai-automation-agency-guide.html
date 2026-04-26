@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero to AI Automation Agency — The Complete Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --ink: #1A1612;
+  --ember: #E84B2A;
+  --gold: #D4A843;
+  --sage: #4A7C59;
+  --slate: #2C3E50;
+  --warm-gray: #8B7D6B;
+  --light-cream: #FAF7F2;
+  --border: #D9D0C1;
+  --phase1: #E84B2A;
+  --phase2: #D4A843;
+  --phase3: #4A7C59;
+  --phase4: #6B5B95;
+  --phase5: #C0392B;
+  --phase6: #1A5276;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(232,75,42,0.15) 0%, transparent 70%);
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--warm-gray);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+.badge {
+  background: rgba(245,240,232,0.08);
+  border: 1px solid rgba(245,240,232,0.2);
+  color: var(--cream);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-family: 'DM Mono', monospace;
+}
+.income-stat {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.income-stat-item { text-align: center; }
+.income-stat-item .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  display: block;
+}
+.income-stat-item .label {
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+/* NAV */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(245,240,232,0.1);
+  overflow-x: auto;
+}
+.nav-inner {
+  display: flex;
+  gap: 0;
+  padding: 0 1rem;
+  min-width: max-content;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--warm-gray);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  letter-spacing: 0.03em;
+}
+.nav-btn:hover, .nav-btn.active {
+  color: var(--cream);
+  border-bottom-color: var(--ember);
+}
+/* SECTIONS */
+.section { display: none; padding: 4rem 0; min-height: 60vh; }
+.section.active { display: block; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.phase-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 0.5rem;
+}
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.section-header p {
+  color: var(--warm-gray);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  max-width: 65ch;
+}
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(26,22,18,0.12); }
+.card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.5rem; }
+.card p { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.6; }
+.card .card-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--cream);
+  border-radius: 4px;
+  color: var(--warm-gray);
+}
+/* TIMELINE */
+.timeline { position: relative; padding-left: 2.5rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.timeline-item { position: relative; margin-bottom: 2rem; }
+.timeline-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 0.25rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ember);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--ember);
+}
+.timeline-item h4 { font-weight: 600; margin-bottom: 0.25rem; }
+.timeline-item .week-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--ember);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.timeline-item ul { padding-left: 1.25rem; margin-top: 0.5rem; }
+.timeline-item li { font-size: 0.88rem; color: var(--warm-gray); margin-bottom: 0.25rem; }
+/* SCHEDULE TABLE */
+.schedule-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.schedule-table th {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 500;
+}
+.schedule-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+.schedule-table tr:hover td { background: rgba(232,75,42,0.04); }
+.time-col { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--ember); white-space: nowrap; }
+/* SKILL BADGES */
+.skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.skill-badge {
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid;
+  position: relative;
+  cursor: default;
+}
+.skill-badge:hover .tooltip { opacity: 1; pointer-events: all; transform: translateY(0); }
+.skill-badge.beginner { background: #FFF8E1; border-color: #F9A825; color: #E65100; }
+.skill-badge.intermediate { background: #E8F5E9; border-color: #2E7D32; color: #1B5E20; }
+.skill-badge.advanced { background: #E3F2FD; border-color: #1565C0; color: #0D47A1; }
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 10;
+  line-height: 1.4;
+  max-width: 200px;
+  white-space: normal;
+  width: 180px;
+  text-align: center;
+}
+/* STAT CARDS */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-align: center;
+}
+.stat-card .stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.stat-card .stat-label { font-size: 0.75rem; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.08em; }
+/* ACCORDION */
+.accordion-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.75rem; overflow: hidden; }
+.accordion-btn {
+  width: 100%;
+  background: white;
+  border: none;
+  text-align: left;
+  padding: 1.25rem 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.15s;
+}
+.accordion-btn:hover { background: var(--light-cream); }
+.accordion-btn .chevron { transition: transform 0.3s; font-style: normal; font-size: 0.8rem; color: var(--warm-gray); }
+.accordion-btn.open .chevron { transform: rotate(180deg); }
+.accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: var(--light-cream); }
+.accordion-body-inner { padding: 1.25rem 1.5rem; font-size: 0.9rem; color: var(--slate); line-height: 1.7; }
+.accordion-body-inner ul { padding-left: 1.25rem; }
+.accordion-body-inner li { margin-bottom: 0.35rem; }
+/* PIPELINE FLOW */
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+.pipeline-step {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  flex: 1;
+  min-width: 120px;
+}
+.pipeline-step .step-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+.pipeline-step .step-label { font-size: 0.78rem; font-weight: 600; }
+.pipeline-step .step-sub { font-size: 0.7rem; color: var(--warm-gray); margin-top: 0.15rem; }
+.pipeline-arrow { color: var(--border); font-size: 1.5rem; padding: 0 0.25rem; flex-shrink: 0; }
+/* EMAIL TEMPLATE */
+.email-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.email-header {
+  background: var(--ink);
+  padding: 1rem 1.5rem;
+  color: var(--cream);
+  font-size: 0.8rem;
+}
+.email-header .email-label { color: var(--gold); font-family: 'DM Mono', monospace; font-size: 0.7rem; margin-bottom: 0.5rem; }
+.email-body { padding: 1.5rem; font-size: 0.88rem; line-height: 1.8; color: var(--slate); white-space: pre-wrap; }
+/* INCOME TABLE */
+.income-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.income-table th {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+.income-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+.income-table td:nth-child(3) { font-family: 'DM Mono', monospace; color: var(--sage); font-weight: 600; }
+.income-table tr:hover td { background: rgba(74,124,89,0.05); }
+/* PROGRESS BAR */
+.progress-bar-wrap { margin: 1rem 0; }
+.progress-bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.4rem; }
+.progress-bar { height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 100px; transition: width 1s ease; }
+/* GLOSSARY */
+.glossary-item {
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+}
+.glossary-item:last-child { border-bottom: none; }
+.glossary-term { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+.glossary-level {
+  display: inline-block;
+  margin-left: 0.75rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+.glossary-def { font-size: 0.9rem; color: var(--warm-gray); margin-top: 0.5rem; line-height: 1.6; }
+.glossary-analogy { font-size: 0.85rem; color: var(--ember); font-style: italic; margin-top: 0.4rem; }
+/* CASE STUDY */
+.case-study {
+  background: var(--ink);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--cream);
+}
+.case-study-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.case-study h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1rem; }
+.case-study-body { font-size: 0.88rem; line-height: 1.7; color: rgba(245,240,232,0.8); }
+.lesson-box { background: rgba(212,168,67,0.15); border-left: 3px solid var(--gold); padding: 1rem; border-radius: 0 6px 6px 0; margin-top: 1rem; font-size: 0.85rem; }
+/* CONTENT CALENDAR */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+.cal-day-header { text-align: center; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--warm-gray); padding: 0.5rem 0; }
+.cal-cell {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem;
+  min-height: 80px;
+  font-size: 0.72rem;
+}
+.cal-cell .cal-date { font-weight: 700; margin-bottom: 0.25rem; font-size: 0.8rem; }
+.cal-event { padding: 0.2rem 0.4rem; border-radius: 3px; margin-bottom: 0.2rem; font-size: 0.65rem; font-weight: 500; }
+.cal-event.tutorial { background: #E3F2FD; color: #1565C0; }
+.cal-event.case-study-ev { background: #E8F5E9; color: #2E7D32; }
+.cal-event.tip { background: #FFF8E1; color: #E65100; }
+.cal-event.rest { background: var(--cream); color: var(--warm-gray); }
+/* PRICING CARDS */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+.pricing-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.pricing-card.featured { border-color: var(--ember); position: relative; }
+.pricing-card.featured::before {
+  content: 'Most Popular';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ember);
+  color: white;
+  padding: 0.2rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.pricing-card:hover { transform: translateY(-4px); border-color: var(--ember); }
+.pricing-card .price { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--ink); }
+.pricing-card .price span { font-size: 1rem; color: var(--warm-gray); }
+.pricing-card h3 { font-size: 1rem; font-weight: 600; margin: 0.75rem 0; }
+.pricing-card ul { list-style: none; text-align: left; font-size: 0.83rem; color: var(--warm-gray); margin-top: 1rem; }
+.pricing-card ul li { padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+.pricing-card ul li::before { content: '✓ '; color: var(--sage); font-weight: 700; }
+/* PROJECT MODAL */
+.project-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.project-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(26,22,18,0.12); }
+.project-card-color { height: 6px; }
+.project-card-body { padding: 1.5rem; }
+.project-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
+.project-card p { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.6; }
+.project-card .project-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.project-card .meta-pill { font-family: 'DM Mono', monospace; font-size: 0.65rem; padding: 0.2rem 0.5rem; background: var(--cream); border-radius: 4px; color: var(--warm-gray); }
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,22,18,0.75);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--cream);
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--warm-gray);
+}
+.modal h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; }
+.modal-section { margin-bottom: 1.5rem; }
+.modal-section h4 { font-weight: 600; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ember); margin-bottom: 0.5rem; }
+.modal-section p, .modal-section ul { font-size: 0.88rem; color: var(--slate); line-height: 1.7; }
+.modal-section ul { padding-left: 1.25rem; }
+/* INFO BOX */
+.info-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ember);
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.info-box.tip { border-left-color: var(--gold); }
+.info-box.warning { border-left-color: #e67e22; }
+.info-box strong { display: block; margin-bottom: 0.25rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ember); }
+.info-box.tip strong { color: #c67c00; }
+/* METRICS */
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+.metric-card {
+  background: var(--ink);
+  border-radius: 10px;
+  padding: 1.5rem;
+  color: var(--cream);
+}
+.metric-card .metric-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+.metric-card .metric-label { font-size: 0.75rem; color: rgba(245,240,232,0.6); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+.metric-card .metric-change { font-size: 0.78rem; color: var(--sage); margin-top: 0.5rem; }
+/* TWO COLS */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media(max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+/* FOOTER */
+footer {
+  background: var(--ink);
+  color: var(--warm-gray);
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.85rem;
+}
+footer strong { color: var(--gold); }
+/* UTILITY */
+.mt-2 { margin-top: 2rem; }
+.mt-1 { margin-top: 1rem; }
+h3.section-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin: 2.5rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+h3.section-sub:first-of-type { border-top: none; padding-top: 0; }
+.tag { font-family: 'DM Mono', monospace; font-size: 0.72rem; background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 0.2rem 0.5rem; color: var(--warm-gray); }
+.check-list { list-style: none; padding: 0; }
+.check-list li { padding: 0.4rem 0; font-size: 0.9rem; padding-left: 1.75rem; position: relative; }
+.check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+/* INTRO OVERVIEW */
+#overview { display: block; }
+.overview-phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.overview-phase {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+.overview-phase:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(26,22,18,0.1); }
+.overview-phase .phase-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; line-height: 1; }
+.overview-phase .phase-name { font-size: 0.8rem; font-weight: 600; margin-top: 0.5rem; }
+.overview-phase .phase-time { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--warm-gray); margin-top: 0.25rem; }
+/* Animate on scroll */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:translateY(0);} }
+.fade-up { animation: fadeUp 0.5s ease both; }
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" aria-label="Page header">
+  <p class="hero-eyebrow">The Zero-to-Agency Playbook · 2025 Edition</p>
+  <h1>From <em>Zero</em> to<br>AI Automation<br><em>Agency</em></h1>
+  <p class="hero-sub">A complete, interactive roadmap to earning $2,000+/month as an AI automation specialist — then scaling to a full agency.</p>
+  <div class="hero-badges">
+    <span class="badge">No prior experience required</span>
+    <span class="badge">n8n · OpenAI · Airtable · Webhooks</span>
+    <span class="badge">6-Phase System</span>
+  </div>
+  <div class="income-stat">
+    <div class="income-stat-item"><span class="num">$2K+</span><span class="label">Month 3+</span></div>
+    <div class="income-stat-item"><span class="num">$10K+</span><span class="label">Month 9+</span></div>
+    <div class="income-stat-item"><span class="num">$25K+</span><span class="label">Year 2</span></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="sticky-nav" aria-label="Section navigation">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+    <button class="nav-btn" onclick="showSection('phase1')">Phase 1: Foundation</button>
+    <button class="nav-btn" onclick="showSection('phase2')">Phase 2: Portfolio</button>
+    <button class="nav-btn" onclick="showSection('phase3')">Phase 3: First Clients</button>
+    <button class="nav-btn" onclick="showSection('phase4')">Phase 4: Content Brand</button>
+    <button class="nav-btn" onclick="showSection('phase5')">Phase 5: Scaling</button>
+    <button class="nav-btn" onclick="showSection('phase6')">Phase 6: Agency</button>
+    <button class="nav-btn" onclick="showSection('income')">Income Timeline</button>
+    <button class="nav-btn" onclick="showSection('glossary')">Glossary & Tools</button>
+    <button class="nav-btn" onclick="showSection('motivation')">Motivation</button>
+  </div>
+</nav>
+
+<!-- =================== OVERVIEW =================== -->
+<section id="overview" class="section active">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Your Complete Roadmap</h2>
+        <p>Six phases, each building on the last. Click any phase card below to jump straight in. This guide gives you everything — daily schedules, project blueprints, outreach scripts, and scaling systems.</p>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num" style="color:var(--ember)">6</div><div class="stat-label">Phases</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--gold)">12+</div><div class="stat-label">Months to Full Agency</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--sage)">10</div><div class="stat-label">Portfolio Projects</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--phase4)">20+</div><div class="stat-label">Tools Covered</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--slate)">$0</div><div class="stat-label">Starting Budget Needed</div></div>
+    </div>
+    <div class="overview-phases">
+      <div class="overview-phase" onclick="showSection('phase1')"><div class="phase-num" style="color:var(--phase1)">01</div><div class="phase-name">Foundation</div><div class="phase-time">Month 1–2</div></div>
+      <div class="overview-phase" onclick="showSection('phase2')"><div class="phase-num" style="color:var(--phase2)">02</div><div class="phase-name">Portfolio</div><div class="phase-time">Month 2–3</div></div>
+      <div class="overview-phase" onclick="showSection('phase3')"><div class="phase-num" style="color:var(--phase3)">03</div><div class="phase-name">First Clients</div><div class="phase-time">Month 3–4</div></div>
+      <div class="overview-phase" onclick="showSection('phase4')"><div class="phase-num" style="color:var(--phase4)">04</div><div class="phase-name">Content Brand</div><div class="phase-time">Month 4–6</div></div>
+      <div class="overview-phase" onclick="showSection('phase5')"><div class="phase-num" style="color:var(--phase5)">05</div><div class="phase-name">Scaling</div><div class="phase-time">Month 6–9</div></div>
+      <div class="overview-phase" onclick="showSection('phase6')"><div class="phase-num" style="color:var(--phase6)">06</div><div class="phase-name">Full Agency</div><div class="phase-time">Month 9–12+</div></div>
+    </div>
+    <h3 class="section-sub">What is AI Automation?</h3>
+    <p style="color:var(--warm-gray); font-size:0.95rem; max-width:65ch;">Think of AI automation like building <strong>smart conveyor belts</strong> for businesses. Instead of a person manually copying emails into a spreadsheet, checking a CRM, and sending a follow-up — you build a system that does all of that automatically, enhanced by AI to handle unpredictable inputs.</p>
+    <div class="info-box tip mt-2">
+      <strong>💡 Simple Analogy</strong>
+      n8n is like LEGO for automation. Each block (node) does one thing — "get email," "ask ChatGPT," "add row to sheet." You snap them together to build a pipeline that runs 24/7 without you.
+    </div>
+    <h3 class="section-sub">Core Tech Stack</h3>
+    <div class="skill-list">
+      <span class="skill-badge beginner">n8n <span class="tooltip">Open-source workflow automation tool. Free to self-host. Visual drag-and-drop interface. The backbone of your automation business.</span></span>
+      <span class="skill-badge beginner">OpenAI API <span class="tooltip">Access ChatGPT and GPT-4o programmatically. Powers AI-enhanced workflows — writing, classification, extraction, summarization.</span></span>
+      <span class="skill-badge beginner">Webhooks <span class="tooltip">A URL that listens for data. When something happens (new form submit, payment), it fires a signal to trigger your automation.</span></span>
+      <span class="skill-badge beginner">Airtable <span class="tooltip">A spreadsheet-database hybrid. Great for storing leads, client info, content queues. Easy to connect via API.</span></span>
+      <span class="skill-badge beginner">Google Sheets <span class="tooltip">Familiar spreadsheet, but with automation hooks. Cheap, universal, and clients usually already use it.</span></span>
+      <span class="skill-badge intermediate">Make (Integromat) <span class="tooltip">Visual automation platform, slightly easier than n8n but less powerful. Good for simple client workflows.</span></span>
+      <span class="skill-badge intermediate">Notion API <span class="tooltip">Connects your Notion databases to workflows. Great for content planning automation and client portals.</span></span>
+      <span class="skill-badge intermediate">Railway / Render <span class="tooltip">Cloud platforms to deploy your n8n instance. ~$5/month. This is where your workflows live 24/7.</span></span>
+      <span class="skill-badge intermediate">Vector Databases <span class="tooltip">Stores AI embeddings (like a smart index for documents). Used for RAG — letting AI "remember" specific knowledge.</span></span>
+      <span class="skill-badge advanced">AI Agents <span class="tooltip">AI systems that can take multi-step actions autonomously. Think: GPT-4o that can browse, write, and send emails on its own.</span></span>
+      <span class="skill-badge advanced">RAG Systems <span class="tooltip">Retrieval-Augmented Generation. AI that answers questions from YOUR documents, not just training data.</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PHASE 1: FOUNDATION =================== -->
+<section id="phase1" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:#FBE9E4; color:var(--phase1)">Phase 01</span>
+        <h2>Foundation</h2>
+        <p>Master the core tools in 8 weeks. No experience needed. Follow the daily schedule and you'll finish with real, working automations.</p>
+      </div>
+    </div>
+    <h3 class="section-sub">Daily Schedule (Weekdays)</h3>
+    <table class="schedule-table" aria-label="Daily learning schedule">
+      <thead><tr><th>Time</th><th>Activity</th><th>Duration</th><th>Focus</th></tr></thead>
+      <tbody>
+        <tr><td class="time-col">7:00 AM</td><td>Morning Review</td><td>15 min</td><td>Review yesterday's notes, set today's goal</td></tr>
+        <tr><td class="time-col">7:15–9:15 AM</td><td>Deep Learning Block</td><td>2 hrs</td><td>Video tutorials, documentation, hands-on tool</td></tr>
+        <tr><td class="time-col">9:15–9:30 AM</td><td>Break</td><td>15 min</td><td>Walk, no screens</td></tr>
+        <tr><td class="time-col">9:30–11:30 AM</td><td>Build Block</td><td>2 hrs</td><td>Build the workflow/project from what you just learned</td></tr>
+        <tr><td class="time-col">Evening</td><td>Optional Catch-Up</td><td>30–45 min</td><td>Watch a YouTube video, community reading</td></tr>
+      </tbody>
+    </table>
+    <div class="info-box tip mt-2">
+      <strong>🗓️ Weekend Strategy</strong>
+      Saturdays: Build something from scratch (no tutorial). Sundays: Document what you built, post in community, watch 1 case study video. Rest is as important as work.
+    </div>
+    <h3 class="section-sub">8-Week Learning Timeline</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--phase1)"></div>
+        <div class="week-label">Week 1–2</div>
+        <h4>n8n Fundamentals</h4>
+        <ul>
+          <li>Install n8n locally (npx n8n) — it's free!</li>
+          <li>Learn the 5 core node types: Webhook, HTTP, IF, Set, Code</li>
+          <li>Build your first workflow: RSS feed → save titles to Google Sheet</li>
+          <li>Learn what a JSON is (think: labelled data in a box)</li>
+          <li>Join n8n community forum, star 5 workflow templates</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--phase1)"></div>
+        <div class="week-label">Week 3</div>
+        <h4>OpenAI API Integration</h4>
+        <ul>
+          <li>Sign up for OpenAI API ($5 free credit to start)</li>
+          <li>Build: Form submission → GPT summary → Email response</li>
+          <li>Understand: prompt, completion, token, model selection</li>
+          <li>Analogy: API = a restaurant kitchen. You send an order (prompt), it sends back a dish (completion)</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--phase1)"></div>
+        <div class="week-label">Week 4</div>
+        <h4>Webhooks & Triggers</h4>
+        <ul>
+          <li>Connect Typeform → n8n via webhook (no-code form trigger)</li>
+          <li>Connect Stripe webhook (simulate a payment → trigger workflow)</li>
+          <li>Build: New lead in CRM → GPT-written welcome email → Sent via Gmail</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--phase2)"></div>
+        <div class="week-label">Week 5</div>
+        <h4>Airtable + Google Sheets</h4>
+        <ul>
+          <li>Learn Airtable views, formulas, linked records</li>
+          <li>Build: Airtable form → AI categorize → Add to correct view</li>
+          <li>Google Sheets: Read/write rows, use ARRAYFORMULA with API data</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--phase2)"></div>
+        <div class="week-label">Week 6</div>
+        <h4>Notion API + Content Automation</h4>
+        <ul>
+          <li>Connect Notion workspace to n8n</li>
+          <li>Build: Schedule a Notion page → Auto-post to Twitter (now X)</li>
+          <li>Learn page properties, databases, and filtering via API</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--phase3)"></div>
+        <div class="week-label">Week 7</div>
+        <h4>Cloud Deployment</h4>
+        <ul>
+          <li>Deploy n8n to Railway.app (takes ~15 minutes, costs ~$5/mo)</li>
+          <li>Set up environment variables and persistent storage</li>
+          <li>Your workflows now run 24/7 without your laptop being on</li>
+          <li>Test reliability: trigger remotely, check logs</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--phase3)"></div>
+        <div class="week-label">Week 8</div>
+        <h4>Capstone: End-to-End Automation</h4>
+        <ul>
+          <li>Build a complete business automation: New lead → AI qualify → Notify sales → Add to CRM → Send follow-up email</li>
+          <li>Record a screen walkthrough of the entire workflow</li>
+          <li>Write a short case study document (this is your portfolio piece #1)</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="section-sub">Skills After Phase 1</h3>
+    <div class="skill-list">
+      <span class="skill-badge intermediate">n8n Workflows <span class="tooltip">Can build multi-step automations with triggers, conditions, and API calls.</span></span>
+      <span class="skill-badge intermediate">OpenAI API <span class="tooltip">Can send prompts and handle completions inside workflows.</span></span>
+      <span class="skill-badge beginner">Webhooks <span class="tooltip">Understands how webhooks fire and how to receive/process them.</span></span>
+      <span class="skill-badge intermediate">Airtable <span class="tooltip">Can CRUD records via API and build automation-driven databases.</span></span>
+      <span class="skill-badge beginner">Google Sheets API <span class="tooltip">Read/write rows programmatically.</span></span>
+      <span class="skill-badge beginner">Cloud Deployment <span class="tooltip">Running n8n on Railway or Render, persistent 24/7 automation.</span></span>
+    </div>
+    <div class="info-box mt-2">
+      <strong>📚 Free Learning Resources</strong>
+      n8n.io/learn (official) · YouTube: "n8n tutorial for beginners" · OpenAI Cookbook (platform.openai.com/cookbook) · Zapier's automation blog (concepts apply to n8n)
+    </div>
+  </div>
+</section>
+
+<!-- =================== PHASE 2: PORTFOLIO =================== -->
+<section id="phase2" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:#FFF8E1; color:#c67c00">Phase 02</span>
+        <h2>Portfolio Building</h2>
+        <p>Build 5–10 real automation projects. These are your proof of value — what clients pay for is exactly what you'll demo here.</p>
+      </div>
+    </div>
+    <div class="info-box tip">
+      <strong>🎯 Portfolio Philosophy</strong>
+      Don't build fake demos. Build automations that solve <em>real</em> problems — even for yourself, a friend, or a local business. Real results > polished mockups.
+    </div>
+    <h3 class="section-sub">10 Portfolio Projects</h3>
+    <div class="project-cards" id="project-cards">
+      <!-- Cards injected by JS -->
+    </div>
+    <h3 class="section-sub">Screen Recording & Documentation Habit</h3>
+    <div class="two-col">
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">📹 Recording Your Workflow <span class="chevron">▼</span></button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Use <strong>OBS Studio</strong> (free) or <strong>Loom</strong> (free tier).</p>
+            <ul>
+              <li>Record a 3–5 minute walkthrough of your n8n canvas</li>
+              <li>Narrate what each node does as you hover over it</li>
+              <li>Show the workflow trigger live (submit a real test form)</li>
+              <li>Show the output (email received, row added, etc.)</li>
+              <li>End with: "This saved [X] hours per week for a business like this"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">📄 Documentation Template <span class="chevron">▼</span></button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>For each project, create a Notion/Google Doc with:</p>
+            <ul>
+              <li><strong>Problem:</strong> What was the manual pain?</li>
+              <li><strong>Solution:</strong> How does your automation solve it?</li>
+              <li><strong>Tools used:</strong> n8n, GPT-4o, Airtable, etc.</li>
+              <li><strong>Time saved:</strong> Estimated hours/week</li>
+              <li><strong>Business value:</strong> Cost saved or revenue enabled</li>
+              <li><strong>Workflow screenshot:</strong> Full n8n canvas view</li>
+              <li><strong>Demo link:</strong> Loom video URL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item mt-1">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">🗂️ Where to Host Your Portfolio <span class="chevron">▼</span></button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <ul>
+            <li><strong>Notion page</strong> — Beautiful, free, shareable with a link</li>
+            <li><strong>Carrd.co</strong> — $19/year simple portfolio website</li>
+            <li><strong>GitHub</strong> — If you export n8n workflows as JSON, this is street cred</li>
+            <li><strong>LinkedIn Projects</strong> — Add each project to your LinkedIn profile</li>
+          </ul>
+          <p style="margin-top:0.75rem">Every portfolio piece should have: a title, 2-sentence description, tools used, and a Loom video link.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PHASE 3: FIRST CLIENTS =================== -->
+<section id="phase3" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:#E8F5E9; color:var(--sage)">Phase 03</span>
+        <h2>First Clients & Earnings</h2>
+        <p>You don't need a big audience. You need one good client. Then two. Then five. Here's exactly how to get them.</p>
+      </div>
+    </div>
+    <h3 class="section-sub" style="border-top:none;padding-top:0">Client Pipeline</h3>
+    <div class="pipeline">
+      <div class="pipeline-step"><div class="step-icon">🎯</div><div class="step-label">Prospect</div><div class="step-sub">Find leads</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="step-icon">📨</div><div class="step-label">Outreach</div><div class="step-sub">Cold DM / email</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="step-icon">📞</div><div class="step-label">Discovery Call</div><div class="step-sub">30 min Zoom</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="step-icon">📋</div><div class="step-label">Proposal</div><div class="step-sub">Scope + price</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="step-icon">🔨</div><div class="step-label">Project</div><div class="step-sub">Build & deliver</div></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><div class="step-icon">⭐</div><div class="step-label">Testimonial</div><div class="step-sub">Social proof</div></div>
+    </div>
+
+    <h3 class="section-sub">Where to Find Clients</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">💼</div><h3>LinkedIn</h3><p>Message founders, ops managers, and marketing directors at 10–50 person companies. They have pain but no tech team.</p><span class="card-tag">Best for B2B</span></div>
+      <div class="card"><div class="card-icon">💻</div><h3>Upwork</h3><p>Create a specialist profile: "AI Automation & n8n Workflows." Apply to 5–10 jobs daily in your first 2 weeks.</p><span class="card-tag">Best for Quick First Job</span></div>
+      <div class="card"><div class="card-icon">❄️</div><h3>Cold Email</h3><p>Find local or niche businesses on Apollo.io. Send 20 personalized emails/day. 2% reply rate = 1 call every 2–3 days.</p><span class="card-tag">High Volume</span></div>
+      <div class="card"><div class="card-icon">👥</div><h3>Reddit Communities</h3><p>r/entrepreneur, r/smallbusiness, r/n8n, r/nocode. Answer questions, DM people with real problems.</p><span class="card-tag">Free + Warm</span></div>
+      <div class="card"><div class="card-icon">🤝</div><h3>Local Business Network</h3><p>Dentists, real estate agents, e-commerce shops. Walk in or email. Local trust is underrated.</p><span class="card-tag">High Trust</span></div>
+      <div class="card"><div class="card-icon">🔗</div><h3>Referrals from Day 1</h3><p>Tell every person you know what you do. Give one free or discounted project to a friend's business. Their referral is worth 10 cold emails.</p><span class="card-tag">Highest ROI</span></div>
+    </div>
+
+    <h3 class="section-sub">Cold Outreach Templates</h3>
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-label">TEMPLATE A — LinkedIn DM (First Contact)</div>
+        <div>To: [Founder/Ops Manager at 10–50 person company]</div>
+      </div>
+      <div class="email-body">Hi [Name],
+
+I noticed [Company] is scaling fast — congrats on [recent news/milestone you noticed].
+
+I specialize in building AI automation systems for companies like yours — things like auto-qualifying leads, generating reports without manual data entry, and syncing your tools so nothing falls through the cracks.
+
+Happy to show you a 5-minute demo of what I built for a similar company. Worth a quick look?
+
+— [Your Name]</div>
+    </div>
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-label">TEMPLATE B — Cold Email (Subject: Quick question about [Company]'s ops)</div>
+        <div>Subject: Quick question about [Company]'s operations</div>
+      </div>
+      <div class="email-body">Hi [Name],
+
+I work with [industry] businesses to automate the parts of their workflow that eat up 5–10 hours/week — things like lead follow-up, report generation, and tool syncing.
+
+I noticed [specific observation about their business — e.g., you're using Calendly, you post content regularly, you have a contact form...] and I have a specific workflow idea that would likely save your team time immediately.
+
+Would you be open to a 20-minute call this week? I'll come with a specific suggestion, not a sales pitch.
+
+[Your Name]
+[Portfolio link]</div>
+    </div>
+    <div class="email-box">
+      <div class="email-header">
+        <div class="email-label">TEMPLATE C — Upwork Proposal</div>
+        <div>Responding to: AI Automation / Workflow job post</div>
+      </div>
+      <div class="email-body">Hi [Client Name],
+
+I read your post carefully — the challenge you're describing (manually [doing X]) is exactly the kind of problem I solve.
+
+Here's the workflow I'd build for this:
+1. [Trigger — e.g., New Typeform submission]
+2. [AI step — e.g., GPT-4o classifies & summarizes the inquiry]
+3. [Action — e.g., Routes to the right team member + adds to Airtable CRM]
+
+I've built similar systems: [link to your best portfolio piece].
+
+Timeline: 3–5 days. I can start immediately. Happy to jump on a 20-min call to scope it out.
+
+[Your Name]</div>
+    </div>
+
+    <h3 class="section-sub">Discovery Call Script</h3>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">📞 30-Minute Discovery Call Framework <span class="chevron">▼</span></button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <ul>
+            <li><strong>0–2 min:</strong> Thank them, set agenda: "I want to understand your workflow, share what I do, and see if there's a fit."</li>
+            <li><strong>2–10 min:</strong> Ask: "Walk me through how [specific process] works today." Let them talk. Take notes.</li>
+            <li><strong>10–15 min:</strong> Ask: "What's the most annoying manual step? What tools do you use?" Find the pain.</li>
+            <li><strong>15–20 min:</strong> Sketch your solution out loud: "Here's exactly how I'd automate that using n8n and GPT-4o..." Keep it simple.</li>
+            <li><strong>20–25 min:</strong> Share your ballpark price. For a small automation: $300–$800. For a full system: $1,500–$5,000.</li>
+            <li><strong>25–30 min:</strong> "Would you like me to send a written proposal by [date]?" Close with a clear next step.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="info-box tip mt-2">
+      <strong>💰 Pricing for Beginners</strong>
+      Start lower to get testimonials: $300–$500 for your first 2 projects. Then raise to market rate: $800–$2,500 per project. After 5 projects, introduce retainer packages ($500–$1,500/month for maintenance + new workflows).
+    </div>
+  </div>
+</section>
+
+<!-- =================== PHASE 4: CONTENT BRAND =================== -->
+<section id="phase4" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:#EDE7F6; color:var(--phase4)">Phase 04</span>
+        <h2>Video & Content Brand</h2>
+        <p>Content is inbound client generation on autopilot. One viral tutorial can bring 50 DMs. Start building your brand in month 4.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 class="section-sub" style="border-top:none;padding-top:0">30-Day Premiere Pro Plan</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--phase4)"></div>
+            <div class="week-label">Days 1–7</div>
+            <h4>Learn the Basics</h4>
+            <ul>
+              <li>Install Premiere Pro (Creative Cloud ~$55/mo or use DaVinci Resolve free)</li>
+              <li>Learn: import footage, timeline basics, cut/trim, export settings</li>
+              <li>Watch: "Premiere Pro for beginners 2024" on YouTube</li>
+              <li>Edit your Phase 1 capstone walkthrough video</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--phase4)"></div>
+            <div class="week-label">Days 8–14</div>
+            <h4>B-Roll, Captions, and Hooks</h4>
+            <ul>
+              <li>Add captions using CapCut auto-captions or Adobe auto-captions</li>
+              <li>Learn: zoom punch effect, screen recording overlays, simple LUT color grade</li>
+              <li>Record and edit your first tutorial: "Build your first n8n automation in 10 minutes"</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--phase4)"></div>
+            <div class="week-label">Days 15–30</div>
+            <h4>Speed + Batch Editing</h4>
+            <ul>
+              <li>Create a Premiere Pro template (your intro, outro, lower thirds)</li>
+              <li>Batch-edit 4 videos in one session using the template</li>
+              <li>Post 2 YouTube videos + 4 LinkedIn posts + 4 Twitter threads this month</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-sub" style="border-top:none;padding-top:0">Content Types</h3>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">🎓 Tutorial Videos <span class="chevron">▼</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>"Build [specific automation] in 10 minutes." These get the most views and the most DMs from potential clients. Titles that work:</p>
+              <ul>
+                <li>"Automate your lead follow-up with n8n + ChatGPT"</li>
+                <li>"I automated my entire client onboarding"</li>
+                <li>"n8n for beginners — your first AI workflow"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">📊 Case Study Videos <span class="chevron">▼</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>"How I saved [client] 10 hours/week with automation." Anonymize the client if needed. Shows proof of results. Format:</p>
+              <ul>
+                <li>Before: the manual process (with screen recording)</li>
+                <li>Solution: the workflow you built</li>
+                <li>After: time saved, errors eliminated</li>
+                <li>CTA: "DM me if you want this for your business"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">⚡ Quick Tips (Shorts/Reels) <span class="chevron">▼</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>30–60 second clips. "One n8n trick per day." Algorithm fuel. Ideas:</p>
+              <ul>
+                <li>"The only 5 n8n nodes you need to know"</li>
+                <li>"This one webhook changed my business"</li>
+                <li>"Stop copying data manually — do this instead"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-sub">Monthly Content Calendar</h3>
+    <div class="cal-grid" aria-label="Monthly content calendar">
+      <div class="cal-day-header">Mon</div>
+      <div class="cal-day-header">Tue</div>
+      <div class="cal-day-header">Wed</div>
+      <div class="cal-day-header">Thu</div>
+      <div class="cal-day-header">Fri</div>
+      <div class="cal-day-header">Sat</div>
+      <div class="cal-day-header">Sun</div>
+      <!-- Week 1 -->
+      <div class="cal-cell"><div class="cal-date">1</div><div class="cal-event tutorial">LI Post</div></div>
+      <div class="cal-cell"><div class="cal-date">2</div><div class="cal-event tip">Twitter tip</div></div>
+      <div class="cal-cell"><div class="cal-date">3</div></div>
+      <div class="cal-cell"><div class="cal-date">4</div><div class="cal-event tutorial">LI Post</div></div>
+      <div class="cal-cell"><div class="cal-date">5</div><div class="cal-event case-study-ev">YT Video</div></div>
+      <div class="cal-cell"><div class="cal-date">6</div><div class="cal-event rest">Record batch</div></div>
+      <div class="cal-cell"><div class="cal-date">7</div><div class="cal-event rest">Rest / edit</div></div>
+      <!-- Week 2 -->
+      <div class="cal-cell"><div class="cal-date">8</div><div class="cal-event tutorial">LI Post</div></div>
+      <div class="cal-cell"><div class="cal-date">9</div><div class="cal-event tip">Twitter tip</div></div>
+      <div class="cal-cell"><div class="cal-date">10</div></div>
+      <div class="cal-cell"><div class="cal-date">11</div><div class="cal-event case-study-ev">Case study</div></div>
+      <div class="cal-cell"><div class="cal-date">12</div><div class="cal-event tip">Short/Reel</div></div>
+      <div class="cal-cell"><div class="cal-date">13</div><div class="cal-event rest">Edit day</div></div>
+      <div class="cal-cell"><div class="cal-date">14</div><div class="cal-event rest">Rest</div></div>
+      <!-- Week 3 -->
+      <div class="cal-cell"><div class="cal-date">15</div><div class="cal-event tutorial">LI Tutorial</div></div>
+      <div class="cal-cell"><div class="cal-date">16</div><div class="cal-event tip">Twitter tip</div></div>
+      <div class="cal-cell"><div class="cal-date">17</div></div>
+      <div class="cal-cell"><div class="cal-date">18</div><div class="cal-event tutorial">LI Post</div></div>
+      <div class="cal-cell"><div class="cal-date">19</div><div class="cal-event case-study-ev">YT Video</div></div>
+      <div class="cal-cell"><div class="cal-date">20</div><div class="cal-event rest">Record batch</div></div>
+      <div class="cal-cell"><div class="cal-date">21</div><div class="cal-event rest">Rest</div></div>
+      <!-- Week 4 -->
+      <div class="cal-cell"><div class="cal-date">22</div><div class="cal-event tutorial">LI Post</div></div>
+      <div class="cal-cell"><div class="cal-date">23</div><div class="cal-event tip">Twitter tip</div></div>
+      <div class="cal-cell"><div class="cal-date">24</div></div>
+      <div class="cal-cell"><div class="cal-date">25</div><div class="cal-event case-study-ev">Case study</div></div>
+      <div class="cal-cell"><div class="cal-date">26</div><div class="cal-event tip">Short/Reel</div></div>
+      <div class="cal-cell"><div class="cal-date">27</div><div class="cal-event rest">Monthly review</div></div>
+      <div class="cal-cell"><div class="cal-date">28</div><div class="cal-event rest">Plan next month</div></div>
+    </div>
+    <div class="info-box tip mt-2">
+      <strong>📈 Audience Growth Targets</strong>
+      Month 1: 100 LinkedIn followers. Month 3: 500. Month 6: 2,000. Month 12: 10,000. One post going semi-viral can skip 3 months of growth. Post consistently and track what lands.
+    </div>
+  </div>
+</section>
+
+<!-- =================== PHASE 5: SCALING =================== -->
+<section id="phase5" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:#FDEDEC; color:var(--phase5)">Phase 05</span>
+        <h2>Scaling & Team Building</h2>
+        <p>When you're booked out and turning down clients, it's time to build systems that don't require you for every task.</p>
+      </div>
+    </div>
+    <h3 class="section-sub" style="border-top:none;padding-top:0">Pricing Architecture</h3>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="price">$500<span>–$1,500</span></div>
+        <h3>Starter Workflow</h3>
+        <ul>
+          <li>1–3 node automation</li>
+          <li>Single integration (e.g., form → email)</li>
+          <li>1 revision round</li>
+          <li>Loom walkthrough</li>
+          <li>14-day support</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured">
+        <div class="price">$2,500<span>–$5,000</span></div>
+        <h3>Full Automation System</h3>
+        <ul>
+          <li>Multi-step AI workflow</li>
+          <li>3–5 integrations</li>
+          <li>Custom logic + error handling</li>
+          <li>Cloud deployment</li>
+          <li>Training + SOP doc</li>
+          <li>30-day support</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="price">$800<span>–$2,000/mo</span></div>
+        <h3>Retainer Package</h3>
+        <ul>
+          <li>Monthly maintenance</li>
+          <li>2 new workflows/month</li>
+          <li>Priority support (48hr)</li>
+          <li>Monthly strategy call</li>
+          <li>Reporting dashboard</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-sub">Hiring Your First Team Member</h3>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🧑‍💻</div>
+        <h3>Junior Automation Builder</h3>
+        <p>Hire from Upwork or communities. Pay $15–$25/hr. Give them your templates and SOPs. They build, you review. You bill $100+/hr.</p>
+        <span class="card-tag">Month 6–8</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">✍️</div>
+        <h3>Content VA</h3>
+        <p>Someone to clip your YouTube videos into Shorts/Reels, write captions from transcripts, and schedule posts.</p>
+        <span class="card-tag">Month 5–7</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">📅</div>
+        <h3>Sales Closer / SDR</h3>
+        <p>When inbound leads come from content, hire someone to handle discovery calls and proposals while you focus on delivery.</p>
+        <span class="card-tag">Month 9–12</span>
+      </div>
+    </div>
+
+    <h3 class="section-sub">SOP Creation System</h3>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">📋 What is an SOP and Why You Need One <span class="chevron">▼</span></button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p>A Standard Operating Procedure is a step-by-step document for any repeatable task. It means work can be delegated without you explaining everything every time.</p>
+          <ul>
+            <li>For every project type you do, record a Loom walkthrough of your process</li>
+            <li>Write the steps in Notion as a numbered checklist</li>
+            <li>Include tool credentials setup, testing steps, and handoff instructions</li>
+            <li>Review and update SOPs monthly as your process improves</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)">⚙️ Client Delivery System <span class="chevron">▼</span></button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p>Each client gets a Notion workspace with:</p>
+          <ul>
+            <li>Project scope document</li>
+            <li>Weekly progress updates</li>
+            <li>Links to all workflows with documentation</li>
+            <li>Support request form</li>
+            <li>Billing/invoice tracker</li>
+          </ul>
+          <p style="margin-top:0.75rem">This makes you look like a proper agency even when it's just you.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-sub">Multi-Client Architecture</h3>
+    <div class="info-box">
+      <strong>🏗️ How to Structure Multiple Clients on One n8n Instance</strong>
+      Each client gets their own folder and credentials in n8n. Use environment variables for API keys — never hardcode them. Use n8n's built-in "execution log" to monitor which client's workflows ran and when. Set up error notifications (Slack/email) so you know if a client's automation fails before they do.
+    </div>
+    <div class="metrics-grid mt-2">
+      <div class="metric-card"><div class="metric-val">5–8</div><div class="metric-label">Retainer clients target</div><div class="metric-change">↑ At $1,000/mo each = $8K MRR</div></div>
+      <div class="metric-card"><div class="metric-val">2</div><div class="metric-label">Team members by month 9</div><div class="metric-change">↑ Triples your capacity</div></div>
+      <div class="metric-card"><div class="metric-val">70%</div><div class="metric-label">Target profit margin</div><div class="metric-change">↑ Keep costs lean early</div></div>
+      <div class="metric-card"><div class="metric-val">24hr</div><div class="metric-label">Max client response time</div><div class="metric-change">↑ Build trust and retention</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PHASE 6: AGENCY =================== -->
+<section id="phase6" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:#E8EAF6; color:var(--phase6)">Phase 06</span>
+        <h2>Advanced Agency & Specialization</h2>
+        <p>Niching down 10x's your close rate. Pick one industry. Become the go-to AI automation expert for that space.</p>
+      </div>
+    </div>
+    <h3 class="section-sub" style="border-top:none;padding-top:0">Industry Specializations</h3>
+    <div class="card-grid">
+      <div class="card" style="border-top:3px solid var(--ember)">
+        <div class="card-icon">🏠</div>
+        <h3>Real Estate</h3>
+        <p>Lead qualification bots, follow-up sequences, listing description generators, appointment booking, CRM population from Zillow/MLS data.</p>
+        <span class="card-tag">High budget clients</span>
+      </div>
+      <div class="card" style="border-top:3px solid var(--gold)">
+        <div class="card-icon">🛒</div>
+        <h3>E-Commerce</h3>
+        <p>Abandoned cart AI emails, product description generation, inventory alerts, customer support automation, review request sequences.</p>
+        <span class="card-tag">Recurring projects</span>
+      </div>
+      <div class="card" style="border-top:3px solid var(--sage)">
+        <div class="card-icon">📣</div>
+        <h3>Marketing Agencies</h3>
+        <p>White-label your services to other agencies. Content repurposing pipelines, client reporting dashboards, social scheduling automation.</p>
+        <span class="card-tag">White-label potential</span>
+      </div>
+      <div class="card" style="border-top:3px solid var(--phase4)">
+        <div class="card-icon">⚕️</div>
+        <h3>Healthcare & Wellness</h3>
+        <p>Appointment booking automation, patient intake forms, follow-up reminders, insurance form helpers. High compliance value.</p>
+        <span class="card-tag">High retention</span>
+      </div>
+      <div class="card" style="border-top:3px solid var(--slate)">
+        <div class="card-icon">⚖️</div>
+        <h3>Legal / Professional Services</h3>
+        <p>Contract generation, intake automation, billing workflows, document classification, client portal management.</p>
+        <span class="card-tag">Premium pricing</span>
+      </div>
+      <div class="card" style="border-top:3px solid var(--phase5)">
+        <div class="card-icon">🎓</div>
+        <h3>Education / Coaching</h3>
+        <p>Student onboarding, course content scheduling, quiz automation, payment + access management, feedback collection pipelines.</p>
+        <span class="card-tag">Community-driven</span>
+      </div>
+    </div>
+
+    <h3 class="section-sub">Referral & Partnership System</h3>
+    <div class="two-col">
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">🤝 Agency Partnerships <span class="chevron">▼</span></button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Partner with web designers, copywriters, and marketing agencies who don't offer automation. They refer clients → you pay 10–15% referral fee.</p>
+            <ul>
+              <li>Write a 1-page partner deck explaining what you do and what you pay</li>
+              <li>Target: 5 active referral partners in month 10</li>
+              <li>Expected: 2–3 qualified leads per partner per month</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn" onclick="toggleAccordion(this)">📦 Fixed Package Menu <span class="chevron">▼</span></button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <p>Productize your offers into named packages. This speeds up sales and removes scope creep.</p>
+            <ul>
+              <li><strong>Lead Machine:</strong> Lead capture → AI qualify → CRM → Follow-up. $2,500 flat.</li>
+              <li><strong>Content Engine:</strong> Script → Edit → Auto-post pipeline. $1,800 flat.</li>
+              <li><strong>Support Bot:</strong> AI customer support + escalation. $3,500 flat.</li>
+              <li>Each includes: build, test, deploy, training, 30-day support.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-sub">Agency Growth Dashboard</h3>
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-val">$25K</div><div class="metric-label">Monthly revenue target (Year 2)</div><div class="metric-change">↑ 3 full-time team members</div></div>
+      <div class="metric-card"><div class="metric-val">15</div><div class="metric-label">Active clients (Year 2)</div><div class="metric-change">↑ Mix of retainer + project</div></div>
+      <div class="metric-card"><div class="metric-val">10K+</div><div class="metric-label">LinkedIn followers</div><div class="metric-change">↑ Inbound leads daily</div></div>
+      <div class="metric-card"><div class="metric-val">3</div><div class="metric-label">Industry specializations</div><div class="metric-change">↑ Deep expertise, premium fees</div></div>
+    </div>
+    <div class="progress-bar-wrap mt-2">
+      <div class="progress-bar-label"><span>Revenue Growth</span><span>Year 2 Target</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:85%;background:var(--sage)"></div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label"><span>Team Building</span><span>3 Members</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--phase4)"></div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label"><span>Content Reach</span><span>10K Followers</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:60%;background:var(--gold)"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== INCOME TIMELINE =================== -->
+<section id="income" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:var(--ink);color:var(--gold)">Income</span>
+        <h2>Income & Content Timeline</h2>
+        <p>Month-by-month projections based on consistent execution. Actual results will vary — treat these as targets, not guarantees.</p>
+      </div>
+    </div>
+    <h3 class="section-sub" style="border-top:none;padding-top:0">Month-by-Month Breakdown</h3>
+    <div style="overflow-x:auto">
+    <table class="income-table" aria-label="Monthly income projections">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Focus</th>
+          <th>Est. Income</th>
+          <th>Clients</th>
+          <th>Content Posted</th>
+          <th>Followers</th>
+          <th>Key Milestone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Learning n8n + OpenAI</td><td>$0</td><td>0</td><td>0</td><td>0</td><td>First working workflow</td></tr>
+        <tr><td>2</td><td>Build portfolio projects</td><td>$0–$200</td><td>0–1 (free)</td><td>2–4 posts</td><td>50</td><td>5 portfolio items</td></tr>
+        <tr><td>3</td><td>First paid client outreach</td><td>$300–$800</td><td>1–2</td><td>8 posts</td><td>150</td><td>First $500 payment</td></tr>
+        <tr><td>4</td><td>Outreach + first content videos</td><td>$800–$2,000</td><td>2–4</td><td>12 posts</td><td>400</td><td>First $2K month</td></tr>
+        <tr><td>5</td><td>Retainer clients + more content</td><td>$2,000–$4,000</td><td>3–5</td><td>16 posts</td><td>800</td><td>First retainer signed</td></tr>
+        <tr><td>6</td><td>Hire VA, batch content system</td><td>$3,500–$6,000</td><td>4–6</td><td>20 posts</td><td>1,500</td><td>First team member</td></tr>
+        <tr><td>7</td><td>Agency packages, referrals</td><td>$5,000–$8,000</td><td>5–8</td><td>24 posts</td><td>2,500</td><td>Packaged services</td></tr>
+        <tr><td>8</td><td>Niche specialization, upsells</td><td>$7,000–$10,000</td><td>6–10</td><td>24 posts</td><td>4,000</td><td>Niche authority</td></tr>
+        <tr><td>9</td><td>Full team, sales system</td><td>$10,000–$15,000</td><td>8–12</td><td>24 posts</td><td>6,000</td><td>Agency model complete</td></tr>
+        <tr><td>10–12</td><td>Scale & optimize</td><td>$15,000–$25,000</td><td>12–18</td><td>20–24/mo</td><td>8,000–15,000</td><td>$25K/month milestone</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 class="section-sub">Year-by-Year Vision</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num" style="color:var(--ember)">$15K</div><div class="stat-label">Avg. Monthly — Year 1</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--gold)">$35K</div><div class="stat-label">Avg. Monthly — Year 2</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--sage)">$75K</div><div class="stat-label">Avg. Monthly — Year 3</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--phase4)">5</div><div class="stat-label">Team Size — Year 2</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--slate)">20K</div><div class="stat-label">Followers — Year 2</div></div>
+    </div>
+
+    <h3 class="section-sub">Skill Progress Tracker</h3>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label"><span>n8n Automation</span><span>Advanced</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:90%;background:var(--ember)"></div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label"><span>OpenAI / AI Integration</span><span>Intermediate→Advanced</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:75%;background:var(--gold)"></div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label"><span>Client Communication</span><span>Strong</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--sage)"></div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label"><span>Video Editing</span><span>Intermediate</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:60%;background:var(--phase4)"></div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label"><span>Agency Management</span><span>Growing</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:50%;background:var(--phase5)"></div></div>
+    </div>
+    <div class="info-box warning mt-2">
+      <strong>⚠️ Reality Check</strong>
+      Most people who don't reach $2K/month fail for one reason: they stop outreach when they get their first client. Outreach never stops. Even at $10K/month, you should be posting content and getting referrals consistently.
+    </div>
+  </div>
+</section>
+
+<!-- =================== GLOSSARY =================== -->
+<section id="glossary" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:#E8EAF6; color:var(--phase6)">Reference</span>
+        <h2>Glossary & Tools</h2>
+        <p>Every term you'll encounter on this journey, explained simply. Hover skill badges for extra context.</p>
+      </div>
+    </div>
+    <div id="glossary-list">
+      <!-- Injected by JS -->
+    </div>
+    <h3 class="section-sub">Essential Tools by Category</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">🔧</div><h3>Automation</h3><p>n8n (primary), Make/Integromat (alternative), Zapier (expensive but simple), Activepieces (open-source newcomer)</p></div>
+      <div class="card"><div class="card-icon">🤖</div><h3>AI / LLMs</h3><p>OpenAI GPT-4o, Claude (Anthropic), Gemini (Google), Groq (fast + cheap), Perplexity (search-grounded)</p></div>
+      <div class="card"><div class="card-icon">🗄️</div><h3>Databases</h3><p>Airtable, Notion, Google Sheets, Supabase (PostgreSQL), PocketBase (self-hosted)</p></div>
+      <div class="card"><div class="card-icon">☁️</div><h3>Deployment</h3><p>Railway.app, Render.com, DigitalOcean (advanced), Coolify (self-hosted panel), Hetzner VPS</p></div>
+      <div class="card"><div class="card-icon">📧</div><h3>Email & CRM</h3><p>Gmail API, SendGrid, Brevo, HubSpot (free tier), Notion as lightweight CRM</p></div>
+      <div class="card"><div class="card-icon">🎬</div><h3>Video & Content</h3><p>OBS Studio (free recording), DaVinci Resolve (free editing), CapCut (captions), Loom (async demos)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MOTIVATION =================== -->
+<section id="motivation" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="phase-badge" style="background:var(--ink);color:var(--gold)">Inspiration</span>
+        <h2>People Who Started From Zero</h2>
+        <p>Real stories, real results. The specifics are composites based on public case studies and community-reported journeys.</p>
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="case-study-eyebrow">Case Study 01 · Former Teacher → $8K/Month</div>
+      <h3>Sarah left teaching to learn n8n on YouTube in 3 months</h3>
+      <div class="case-study-body">
+        Sarah was a high school teacher frustrated with low pay. She spent 2 months learning n8n and OpenAI integrations watching free YouTube content every morning before school. Her first project: automating her sister's small e-commerce business's order confirmation emails and inventory alerts. She charged nothing. Her second client — a real estate agent — paid $600 for a lead follow-up automation. Six months later, she had 6 retainer clients paying $1,200/month each.
+      </div>
+      <div class="lesson-box">
+        <strong>Key Lesson:</strong> Her first free project became her portfolio anchor. Every paid client she's ever gotten has asked to see her work, and she pointed them to that one demo. Build something real, even for free.
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="case-study-eyebrow">Case Study 02 · Freelance Graphic Designer → $12K/Month Agency</div>
+      <h3>Marcus added automation services to his design business</h3>
+      <div class="case-study-body">
+        Marcus was already doing $2K–$3K/month as a freelance designer. He learned n8n to automate his own invoicing and client onboarding — then realized his clients needed the same thing. He started offering "design + automation" packages, bundling his existing service with new workflow builds. Within 4 months he was earning more from automation than design. He hired a junior builder, reduced his own design hours, and turned it into a proper agency.
+      </div>
+      <div class="lesson-box">
+        <strong>Key Lesson:</strong> If you already have clients in ANY freelance space, you already have an audience for AI automation. Upsell, don't start from scratch.
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="case-study-eyebrow">Case Study 03 · Recent Graduate → $5K First Month</div>
+      <h3>Priya graduated with no job lined up — found n8n through a Reddit post</h3>
+      <div class="case-study-body">
+        Priya found a Reddit thread where someone was asking how to automate their customer support emails. She had just learned n8n and replied with a detailed workflow idea. The person DMed her. She built it for $400. She posted a LinkedIn article about the process. Three more people reached out that month. She made $5,200 in her first month of freelancing — more than any entry-level job offer she'd received. She's now running a 4-person agency.
+      </div>
+      <div class="lesson-box">
+        <strong>Key Lesson:</strong> Reddit and LinkedIn are goldmines. One helpful, specific reply can be worth $5,000. Don't lurk — engage with your knowledge.
+      </div>
+    </div>
+    <div class="case-study">
+      <div class="case-study-eyebrow">Case Study 04 · Software Engineer → $25K/Month Specialist</div>
+      <h3>James used his coding background to niche into AI agent systems</h3>
+      <div class="case-study-body">
+        James was a software engineer tired of corporate life. He leaned into his coding skills to build advanced AI agent systems — workflows where GPT-4o can take multi-step actions, browse the web, and write code. He niched into SaaS companies needing internal automation. His minimum project size: $5,000. He runs a 2-person operation making $25K/month with no intention of scaling further — he values his freedom.
+      </div>
+      <div class="lesson-box">
+        <strong>Key Lesson:</strong> You don't have to build an agency. You can be a high-value solo specialist and earn $25K/month working with 4–5 clients. Scale to match your lifestyle, not some arbitrary goal.
+      </div>
+    </div>
+    <div class="info-box tip mt-2">
+      <strong>🔥 The Real Secret</strong>
+      Every person above took consistent daily action for at least 60 days before seeing significant income. The skill gap closes faster than you think. The business gap closes through outreach. Start today, not Monday.
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <h3 id="modal-title"></h3>
+    <div class="modal-section"><h4>Objective</h4><p id="modal-objective"></p></div>
+    <div class="modal-section"><h4>Expected Output</h4><p id="modal-output"></p></div>
+    <div class="modal-section"><h4>Tools Used</h4><p id="modal-tools"></p></div>
+    <div class="modal-section"><h4>Difficulty</h4><p id="modal-difficulty"></p></div>
+    <div class="modal-section"><h4>How to Start</h4><ul id="modal-steps"></ul></div>
+    <div class="modal-section"><h4>Portfolio Value</h4><p id="modal-value"></p></div>
+  </div>
+</div>
+
+<footer>
+  <p>Built for aspiring AI automation specialists. <strong>Zero to Agency</strong> — start today.</p>
+  <p style="margin-top:0.5rem; font-size:0.75rem;">All income projections are estimates based on industry data. Individual results vary based on effort, market, and execution.</p>
+</footer>
+
+<script>
+// SECTION SWITCHING
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  navBtns.forEach(b => { if (b.getAttribute('onclick').includes(id)) b.classList.add('active'); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ACCORDION
+function toggleAccordion(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  if (btn.classList.contains('open')) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+  } else {
+    body.style.maxHeight = '0';
+  }
+}
+
+// MODAL
+function openModal(project) {
+  const p = projects[project];
+  document.getElementById('modal-title').textContent = p.name;
+  document.getElementById('modal-objective').textContent = p.objective;
+  document.getElementById('modal-output').textContent = p.output;
+  document.getElementById('modal-tools').textContent = p.tools;
+  document.getElementById('modal-difficulty').textContent = p.difficulty;
+  document.getElementById('modal-value').textContent = p.value;
+  const stepsList = document.getElementById('modal-steps');
+  stepsList.innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('project-modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('project-modal').classList.remove('open');
+}
+document.getElementById('project-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// PROJECT DATA
+const projects = [
+  {
+    name: "AI Customer Support Bot",
+    objective: "Automatically answer common customer questions via email or a web chat widget using GPT-4o with your client's knowledge base.",
+    output: "An n8n workflow that receives incoming emails, classifies intent, generates an AI response from your client's FAQ docs, and sends the reply — with escalation to a human for complex cases.",
+    tools: "n8n, OpenAI GPT-4o, Gmail API, Airtable (for FAQ storage), optional: Typebot or Crisp for chat widget",
+    difficulty: "Intermediate — Requires prompt engineering and error handling logic",
+    steps: [
+      "Set up n8n webhook to receive emails via Gmail trigger",
+      "Pass the email text to GPT-4o with a system prompt containing the client's FAQ",
+      "Use an IF node: if confidence < 70%, escalate to human; else send AI response",
+      "Log all tickets to Airtable with status: auto-resolved / escalated",
+      "Record a Loom demo showing a live email being handled"
+    ],
+    value: "This project is worth $800–$2,500 to a real business. It's endlessly demonstrable and directly addresses a universal business pain."
+  },
+  {
+    name: "Lead Generation Pipeline",
+    objective: "Capture, qualify, and route leads automatically from a web form into a CRM with AI-scored priority and personalized follow-up.",
+    output: "New form submission → AI qualifies lead (score 1–10) → adds to Airtable CRM with score → sends personalized intro email based on their answers → notifies sales team on Slack.",
+    tools: "n8n, Typeform or Tally (free), OpenAI, Airtable, Gmail, Slack",
+    difficulty: "Beginner–Intermediate — Great first paid project",
+    steps: [
+      "Create a lead capture form in Tally (free) with key qualifying questions",
+      "Set up n8n webhook to receive form submissions",
+      "Send the answers to GPT-4o to score the lead 1–10 and extract key info",
+      "Create a record in Airtable with all lead data + AI score",
+      "Send a personalized welcome email and Slack notification to the team"
+    ],
+    value: "Most businesses manually review leads. This automation replaces 5–10 hours/week of manual triage. Charge $500–$1,500 for this."
+  },
+  {
+    name: "Automated Content Posting Pipeline",
+    objective: "Turn a content idea (stored in Notion) into a finished social post that auto-publishes on a schedule.",
+    output: "A Notion database of post ideas → n8n runs daily → picks scheduled ideas → generates or refines copy with GPT-4o → posts to Twitter/LinkedIn via API → marks item as published.",
+    tools: "n8n, Notion API, OpenAI, Twitter API, LinkedIn API",
+    difficulty: "Intermediate — API auth for social platforms requires setup",
+    steps: [
+      "Create a Notion database with columns: Title, Platform, Scheduled Date, Status, Draft",
+      "Build an n8n workflow that triggers daily at 9AM",
+      "Query Notion for items with Status = 'Ready' and Scheduled Date = today",
+      "For each item, pass Draft to GPT-4o for final polish",
+      "Post to the correct platform and update Notion status to 'Published'"
+    ],
+    value: "Content creators and small businesses will pay $300–$800 for this. Content agencies will pay $1,500+ to white-label it."
+  },
+  {
+    name: "Invoice Automation System",
+    objective: "Automatically generate, send, and track invoices when a project milestone is completed — no manual admin.",
+    output: "A trigger (Airtable status change, Stripe, or manual button) → generates a PDF invoice → sends it to the client via email → logs payment status → sends reminder if unpaid after 7 days.",
+    tools: "n8n, Airtable, PDF generation (html-pdf or pdfmonkey.io), Gmail",
+    difficulty: "Intermediate — Requires PDF generation node setup",
+    steps: [
+      "Set up Airtable with client records, project details, and invoice template data",
+      "Trigger workflow when 'Invoice Ready' status is set in Airtable",
+      "Use n8n's HTTP node to call pdfmonkey.io API and generate a PDF invoice",
+      "Email the invoice PDF to the client automatically",
+      "Set up a follow-up workflow: 7 days later, if unpaid, send polite reminder"
+    ],
+    value: "Freelancers and agencies hate admin. This project resonates personally and sells easily. $400–$1,200 range."
+  },
+  {
+    name: "Appointment Booking Automation",
+    objective: "When someone books a meeting via Calendly or a form, automatically send confirmation, prep materials, and follow-up sequences.",
+    output: "New Calendly booking → AI generates personalized confirmation email → adds event to Google Calendar → sends reminder 24hr before → after meeting, sends follow-up email with next steps.",
+    tools: "n8n, Calendly webhook, OpenAI, Gmail, Google Calendar API",
+    difficulty: "Beginner — Mostly simple sequential nodes",
+    steps: [
+      "Set up Calendly webhook in n8n (Calendly supports webhooks on free plan)",
+      "Extract booking name, email, meeting type, and time",
+      "Use GPT-4o to generate a warm, personalized confirmation email",
+      "Add event + notes to Google Calendar",
+      "Schedule a delayed workflow: 24hr before = reminder, 1hr after = follow-up"
+    ],
+    value: "Consultants, coaches, and dentists all need this. Easy to demo on a discovery call. $300–$800 one-time, or include in retainer."
+  },
+  {
+    name: "AI Newsletter Curator",
+    objective: "Automatically curate top articles from RSS feeds, summarize them with AI, and draft a weekly newsletter for the client to review and send.",
+    output: "Weekly trigger → pulls articles from 5–10 RSS feeds → GPT-4o filters for relevance and writes short summaries → assembles a draft newsletter → sends to client as a Google Doc or email draft.",
+    tools: "n8n, RSS nodes, OpenAI, Gmail or Notion",
+    difficulty: "Beginner–Intermediate — Great for content businesses",
+    steps: [
+      "Add 5–10 RSS feed URLs to n8n's RSS node",
+      "Trigger every Monday morning",
+      "Pass all articles to GPT-4o: 'Pick the 5 most relevant to [topic] and summarize each in 2 sentences'",
+      "Format the output as a readable email draft or Notion page",
+      "Send to client for final approval — they just click send"
+    ],
+    value: "Newsletter businesses, consultants, and thought leaders all want this. $200–$500/month recurring for a weekly service."
+  },
+  {
+    name: "E-Commerce Abandoned Cart Recovery",
+    objective: "When a customer abandons their cart, trigger an AI-personalized email sequence to bring them back.",
+    output: "Shopify webhook (cart abandoned) → wait 1 hour → GPT-4o generates personalized email using cart contents → send via email → if no purchase in 24hrs, send follow-up with discount.",
+    tools: "n8n, Shopify API, OpenAI, SendGrid or Gmail",
+    difficulty: "Intermediate — Shopify API auth and delays",
+    steps: [
+      "Connect Shopify store to n8n via webhook (abandoned_checkout event)",
+      "Extract: customer name, cart items, total value",
+      "Pass to GPT-4o: 'Write a friendly, non-pushy recovery email personalized for [customer] who left [items] in their cart'",
+      "Send via SendGrid, wait 24 hours",
+      "If still no purchase, send second email with 10% discount code"
+    ],
+    value: "Industry standard: abandoned cart emails recover 5–15% of lost sales. This is a very high-ROI project. Charge $800–$2,500."
+  },
+  {
+    name: "Meeting Notes AI Assistant",
+    objective: "Automatically transcribe meeting recordings, generate AI action items and summaries, and distribute to the right people.",
+    output: "Meeting recording uploaded to Google Drive → n8n detects new file → sends to OpenAI Whisper for transcription → GPT-4o extracts action items → sends summary email to all attendees → logs to Notion.",
+    tools: "n8n, Google Drive API, OpenAI Whisper (transcription), OpenAI GPT-4o, Gmail, Notion",
+    difficulty: "Intermediate — File handling and multi-step AI pipeline",
+    steps: [
+      "Set up Google Drive trigger: when new file appears in 'Meetings' folder",
+      "Download the audio file and send to OpenAI Whisper API for transcription",
+      "Pass transcript to GPT-4o with prompt: 'Extract: 1) key decisions, 2) action items with owners, 3) 3-sentence summary'",
+      "Send email to attendees with the structured summary",
+      "Create a Notion page in 'Meeting Notes' database with full transcript + AI summary"
+    ],
+    value: "Teams of 5+ people waste hours writing meeting notes. This is a premium project. Charge $1,500–$3,500 for initial build + $500/month maintenance."
+  },
+  {
+    name: "Social Media Monitoring Bot",
+    objective: "Monitor brand mentions, competitor activity, or keywords across Reddit and Twitter, then alert the team with AI analysis.",
+    output: "Daily trigger → search Reddit/Twitter for keywords → GPT-4o categorizes sentiment (positive/negative/neutral) → sends digest to Slack channel → flags urgent negative mentions for immediate response.",
+    tools: "n8n, Reddit API, Twitter API, OpenAI, Slack",
+    difficulty: "Intermediate — API rate limits require careful design",
+    steps: [
+      "Use n8n's Reddit and Twitter nodes to search for brand name or keywords",
+      "Pass each mention to GPT-4o for sentiment analysis and category tagging",
+      "Group results: 'Positive', 'Negative', 'Questions', 'Competitor mentions'",
+      "Send a daily Slack digest with counts and top mentions",
+      "For negative mentions: trigger an immediate urgent Slack notification"
+    ],
+    value: "PR teams and brand managers will pay $800–$2,000 for this. Show them the Slack notification demo — it's instantly compelling."
+  }
+];
+
+// RENDER PROJECT CARDS
+const colors = ['#E84B2A','#D4A843','#4A7C59','#6B5B95','#C0392B','#1A5276','#E84B2A','#D4A843','#4A7C59','#6B5B95'];
+const difficulties = ['Intermediate','Beginner','Intermediate','Intermediate','Beginner','Beginner','Intermediate','Intermediate','Intermediate'];
+function renderProjects() {
+  const container = document.getElementById('project-cards');
+  container.innerHTML = projects.map((p, i) => `
+    <div class="project-card" onclick="openModal(${i})">
+      <div class="project-card-color" style="background:${colors[i]}"></div>
+      <div class="project-card-body">
+        <h3>${p.name}</h3>
+        <p>${p.objective.substring(0, 120)}...</p>
+        <div class="project-meta">
+          <span class="meta-pill">${p.tools.split(',')[0].trim()}</span>
+          <span class="meta-pill">${p.tools.split(',')[1]?.trim() || ''}</span>
+          <span class="meta-pill difficulty">${difficulties[i]}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderProjects();
+
+// GLOSSARY DATA
+const glossaryTerms = [
+  { term: 'n8n', level: 'beginner', levelColor: '#F9A825', levelBg: '#FFF8E1', def: 'An open-source workflow automation platform. You connect nodes (individual actions) visually to build automated pipelines that run without manual effort.', analogy: 'Think of n8n as LEGO blocks for automations — each block does one thing, and you snap them together to create something powerful.' },
+  { term: 'API', level: 'beginner', levelColor: '#F9A825', levelBg: '#FFF8E1', def: 'Application Programming Interface. A way for two applications to talk to each other. When n8n "calls the OpenAI API," it\'s sending a request and receiving a response.', analogy: 'An API is like a restaurant menu. You order (request) a specific dish (data/action), the kitchen (server) makes it, and you receive your dish (response).' },
+  { term: 'Webhook', level: 'beginner', levelColor: '#F9A825', levelBg: '#FFF8E1', def: 'A URL that listens for incoming data. When an event happens (new form submission, payment), a webhook sends that data to your automation immediately.', analogy: 'Like a doorbell. When someone "rings" (triggers an event), your automation wakes up and responds.' },
+  { term: 'Workflow', level: 'beginner', levelColor: '#F9A825', levelBg: '#FFF8E1', def: 'A series of connected steps (nodes) in n8n that execute in sequence or with conditional logic. A workflow begins with a trigger and ends with an action.', analogy: 'Like a recipe: step 1, step 2, step 3. Except it runs automatically, every time, with no mistakes.' },
+  { term: 'Prompt Engineering', level: 'intermediate', levelColor: '#2E7D32', levelBg: '#E8F5E9', def: 'The skill of writing instructions for AI models to get predictable, high-quality outputs. A well-written prompt specifies role, context, task, format, and constraints.', analogy: 'Like briefing a very smart employee. Vague instructions = vague results. Specific, well-structured instructions = excellent results.' },
+  { term: 'JSON', level: 'beginner', levelColor: '#F9A825', levelBg: '#FFF8E1', def: 'JavaScript Object Notation — a format for structured data. It\'s how n8n, APIs, and webhooks pass data between nodes. Looks like: {"name": "Alice", "email": "alice@example.com"}.', analogy: 'Like a labelled container. Instead of "stuff in a box," JSON is "name: Alice, email: alice@example.com" — organized and readable by machines.' },
+  { term: 'Vector Database', level: 'advanced', levelColor: '#1565C0', levelBg: '#E3F2FD', def: 'A database that stores data as mathematical embeddings (vectors) instead of plain text. It enables AI to find semantically similar content quickly — essential for RAG systems.', analogy: 'Like a librarian that understands meaning, not just keywords. You ask "books about heartbreak" and it finds them even if they don\'t contain that exact word.' },
+  { term: 'RAG', level: 'advanced', levelColor: '#1565C0', levelBg: '#E3F2FD', def: 'Retrieval-Augmented Generation. An AI architecture where the model retrieves relevant documents from a knowledge base before generating a response, making answers more accurate and grounded.', analogy: 'Instead of answering from memory (which can hallucinate), the AI first looks up the relevant docs, then answers. Like an open-book exam.' },
+  { term: 'AI Agent', level: 'advanced', levelColor: '#1565C0', levelBg: '#E3F2FD', def: 'An AI system that can take multi-step, autonomous actions to complete a goal. An agent can use tools (web search, code execution, API calls) and make decisions about which steps to take.', analogy: 'Like an employee with a goal and a toolbox. You say "research competitors and write a report" — the agent decides how to do it, uses the right tools, and delivers the result.' },
+  { term: 'LLM', level: 'intermediate', levelColor: '#2E7D32', levelBg: '#E8F5E9', def: 'Large Language Model. The AI behind ChatGPT, Claude, Gemini. Trained on vast text data, it predicts and generates human-like text in response to prompts.', analogy: 'A highly educated autocomplete that has read most of the internet and learned to reason, write, and explain.' },
+  { term: 'Token', level: 'intermediate', levelColor: '#2E7D32', levelBg: '#E8F5E9', def: 'The unit OpenAI uses to measure and charge for text processing. Roughly 1 token = 3/4 of a word. A 1,000-word prompt uses ~1,333 tokens.', analogy: 'Like postage stamps for words. Sending a longer letter (prompt) costs more stamps (tokens).' },
+  { term: 'Retainer', level: 'beginner', levelColor: '#F9A825', levelBg: '#FFF8E1', def: 'A recurring monthly fee a client pays for ongoing services — maintenance, new workflows, support. Retainers create predictable monthly income.', analogy: 'Like a gym membership. They pay monthly to keep access to your services and get new work done, rather than paying per project.' },
+];
+
+function renderGlossary() {
+  const container = document.getElementById('glossary-list');
+  container.innerHTML = glossaryTerms.map(t => `
+    <div class="glossary-item">
+      <div>
+        <span class="glossary-term">${t.term}</span>
+        <span class="glossary-level" style="background:${t.levelBg};color:${t.levelColor}">${t.level}</span>
+      </div>
+      <div class="glossary-def">${t.def}</div>
+      <div class="glossary-analogy">💡 ${t.analogy}</div>
+    </div>
+  `).join('');
+}
+renderGlossary();
+
+// KEYBOARD ESC for modal
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
